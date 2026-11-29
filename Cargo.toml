@@ -127,7 +127,7 @@ leptos-use = "0.20"
 lettre = { version = "0.11", features = ["tokio1-rustls-tls", "smtp-transport", "pool", "hostname", "builder"], default-features = false }
 log = "0.4"
 maud = "0.27"
-mrml = { version = "6", features = ["async", "parse", "render"] }
+mrml = { version = "7", features = ["async", "parse", "render"] }
 parking_lot = "0.13"
 pbkdf2 = "0.13"
 quote = "1"
