@@ -69,9 +69,9 @@ dependencies = [
 
 [[package]]
 name = "actix-files"
-version = "0.7.5"
+version = "0.7.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "35587505432a51eb52536fbf86c89d57a3ebe792f3eb1d94e01da0b917aa07bc"
+checksum = "12fc73fe4b561fb3ae14c21eaf64bff73efbb65f16827e533bb16e1e3a21ea74"
 dependencies = [
  "actix-http",
  "actix-service",
@@ -82,6 +82,7 @@ dependencies = [
  "derive_more",
  "futures-core",
  "http-range",
+ "impl-more",
  "log",
  "mime",
  "mime_guess",
@@ -266,7 +267,7 @@ version = "0.30.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "52e26fcd55295b9607263e0cabb375f6de3fa5b65798cde25e9d4a5f5c62c440"
 dependencies = [
- "actix-files 0.7.5",
+ "actix-files 0.7.6",
  "actix-http",
  "actix-router",
  "actix-service",
@@ -1216,7 +1217,7 @@ dependencies = [
 name = "bamboo-frontend-authentication"
 version = "4.0.1"
 dependencies = [
- "actix-files 0.7.5",
+ "actix-files 0.7.6",
  "actix-web",
  "bamboo-common",
  "console_error_panic_hook",
@@ -1239,7 +1240,7 @@ dependencies = [
 name = "bamboo-frontend-pandas"
 version = "4.0.1"
 dependencies = [
- "actix-files 0.7.5",
+ "actix-files 0.7.6",
  "actix-web",
  "bamboo-common",
  "chrono",
@@ -1272,7 +1273,7 @@ dependencies = [
 name = "bamboo-frontend-public"
 version = "4.0.1"
 dependencies = [
- "actix-files 0.7.5",
+ "actix-files 0.7.6",
  "actix-web",
  "bamboo-common",
  "base64 0.23.1",
