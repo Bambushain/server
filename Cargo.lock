@@ -69,9 +69,9 @@ dependencies = [
 
 [[package]]
 name = "actix-files"
-version = "0.7.7"
+version = "0.7.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e13b5c77cb40f0d4a330cf1e7fb3b1af30454beb2e4b50f89bf8e83bc4d24a48"
+checksum = "101b78e02ec0bf9639a4e00d44e8c514cccac8ce2911d33e296e9e9dc6666bfe"
 dependencies = [
  "actix-http",
  "actix-service",
@@ -267,7 +267,7 @@ version = "0.30.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2f0d9cde86bb576d1be14e85cc33b68b734c67f5c87d47ae324b9fd961c5387"
 dependencies = [
- "actix-files 0.7.7",
+ "actix-files 0.7.10",
  "actix-http",
  "actix-router",
  "actix-service",
@@ -357,6 +357,7 @@ checksum = "df3ca8d1551af9c10613a1d38022524dc2ea76206f87b36e9d273bbe8e3e8d05"
 dependencies = [
  "cfg-if",
  "const-random",
+ "getrandom 0.3.4",
  "getrandom 0.4.4",
  "once_cell",
  "serde",
@@ -1217,7 +1218,7 @@ dependencies = [
 name = "bamboo-frontend-authentication"
 version = "4.0.1"
 dependencies = [
- "actix-files 0.7.7",
+ "actix-files 0.7.10",
  "actix-web",
  "bamboo-common",
  "console_error_panic_hook",
@@ -1240,7 +1241,7 @@ dependencies = [
 name = "bamboo-frontend-pandas"
 version = "4.0.1"
 dependencies = [
- "actix-files 0.7.7",
+ "actix-files 0.7.10",
  "actix-web",
  "bamboo-common",
  "chrono",
@@ -1273,7 +1274,7 @@ dependencies = [
 name = "bamboo-frontend-public"
 version = "4.0.1"
 dependencies = [
- "actix-files 0.7.7",
+ "actix-files 0.7.10",
  "actix-web",
  "bamboo-common",
  "base64 0.23.1",
@@ -2383,7 +2384,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -6506,7 +6507,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -6959,7 +6960,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -7018,7 +7019,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -8065,10 +8066,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.4",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -8890,7 +8891,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
