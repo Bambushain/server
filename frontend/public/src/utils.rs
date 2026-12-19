@@ -1,7 +1,7 @@
 use chrono::Datelike;
-use maud::{html, Markup};
+use maud::{html, Html};
 
-pub fn page(title: impl Into<String>, children: Markup) -> Markup {
+pub fn page(title: impl Into<String>, children: Html) -> Html {
     let title = title.into();
 
     html! {
@@ -98,7 +98,7 @@ pub fn page(title: impl Into<String>, children: Markup) -> Markup {
     }
 }
 
-pub fn banner_page(title: impl Into<String> + Clone, children: Markup) -> Markup {
+pub fn banner_page(title: impl Into<String> + Clone, children: Html) -> Html {
     page(
         title.clone(),
         html! {
