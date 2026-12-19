@@ -1,10 +1,10 @@
 use bamboo_common::core::error::{BambooError, BambooResult};
-use maud::{html, Markup};
+use maud::{Html, html};
 use mrml::prelude::render::RenderOptions;
 
 pub async fn mail(
     title: impl Into<String> + Clone,
-    message: Markup,
+    message: Html,
     action_label: Option<impl Into<String> + Clone>,
     action_link: Option<impl Into<String> + Clone>,
 ) -> BambooResult<String> {

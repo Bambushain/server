@@ -1,13 +1,13 @@
 use crate::utils::banner_page;
 use actix_web::cookie::Cookie;
-use actix_web::{get, post, web, HttpResponse, Responder};
+use actix_web::{HttpResponse, Responder, get, post, web};
 use bamboo_common::backend::actix::cookie;
 use bamboo_common::backend::dbal;
 use bamboo_common::backend::services::DbConnection;
 use bamboo_common::core::entities::User;
 use bamboo_common::core::error::BambooError;
 use base64::Engine;
-use maud::{html, Markup};
+use maud::{Html, html};
 use serde::{Deserialize, Serialize};
 
 #[derive(Ord, PartialOrd, Eq, PartialEq, Debug, Clone, Copy)]
@@ -17,7 +17,7 @@ enum RegisterError {
     UserExists,
 }
 
-fn register_form(error: Option<RegisterError>, name: &str, email: &str) -> Markup {
+fn register_form(error: Option<RegisterError>, name: &str, email: &str) -> Html {
     banner_page(
         "Werde ein Panda",
         html! {
@@ -131,7 +131,7 @@ fn create_account_form(
     name: &str,
     email: &str,
     discord: Option<String>,
-) -> Markup {
+) -> Html {
     banner_page(
         "Werde ein Panda",
         html! {
@@ -203,7 +203,7 @@ pub async fn create_account_page(query: web::Query<CreateAccountQuery>) -> impl 
     if let (Ok(Ok(name)), Ok(Ok(email))) = (name, email) {
         HttpResponse::Ok()
             .content_type("text/html; charset=utf-8")
-            .body(create_account_form(None, &name, &email, None))
+            .body(create_account_form(None, &name, &email, None).into_string())
     } else {
         HttpResponse::Found()
             .append_header(("Location", "/"))
@@ -224,48 +224,60 @@ pub async fn create_account(
         log::error!("Invalid email address: {email}");
         HttpResponse::Ok()
             .content_type("text/html; charset=utf-8")
-            .body(create_account_form(
-                Some(CreateAccountError::InvalidEmail),
-                &body.name,
-                &body.email,
-                body.discord.clone(),
-            ))
+            .body(
+                create_account_form(
+                    Some(CreateAccountError::InvalidEmail),
+                    &body.name,
+                    &body.email,
+                    body.discord.clone(),
+                )
+                .into_string(),
+            )
     } else if password.len() < 8 {
         log::error!("Invalid password");
         HttpResponse::Ok()
             .content_type("text/html; charset=utf-8")
-            .body(create_account_form(
-                Some(CreateAccountError::InvalidPassword),
-                &body.name,
-                &body.email,
-                body.discord.clone(),
-            ))
+            .body(
+                create_account_form(
+                    Some(CreateAccountError::InvalidPassword),
+                    &body.name,
+                    &body.email,
+                    body.discord.clone(),
+                )
+                .into_string(),
+            )
     } else if dbal::user_exists(&email, &db).await {
         log::error!("User already exists: {email}");
         HttpResponse::Ok()
             .content_type("text/html; charset=utf-8")
-            .body(create_account_form(
-                Some(CreateAccountError::UserExists),
-                &body.name,
-                &body.email,
-                body.discord.clone(),
-            ))
+            .body(
+                create_account_form(
+                    Some(CreateAccountError::UserExists),
+                    &body.name,
+                    &body.email,
+                    body.discord.clone(),
+                )
+                .into_string(),
+            )
     } else if let Err(err) = dbal::create_user(
         User::new(email, name, body.discord.clone().unwrap_or_default()),
         &body.password,
         &db,
     )
-        .await
+    .await
     {
         log::error!("Failed to create account for new user: {err}");
         HttpResponse::Ok()
             .content_type("text/html; charset=utf-8")
-            .body(create_account_form(
-                Some(CreateAccountError::Unknown),
-                &body.name,
-                &body.email,
-                body.discord.clone(),
-            ))
+            .body(
+                create_account_form(
+                    Some(CreateAccountError::Unknown),
+                    &body.name,
+                    &body.email,
+                    body.discord.clone(),
+                )
+                .into_string(),
+            )
     } else {
         let token = if let Ok(token) = dbal::create_token(&body.email, &db).await.map_err(|err| {
             log::error!("Failed to login {err}");
